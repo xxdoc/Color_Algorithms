@@ -1626,18 +1626,18 @@ Sub UpdateView(Optional bNoUpdateColorName As Boolean = False)
     MColor.RGBAf_ToView TBRGBAf_R, TBRGBAf_G, TBRGBAf_B, TBRGBAf_A, RGBAf
     
     Dim RGBA  As RGBA:     RGBA = MColor.RGBAf_ToRGBA(RGBAf)
-    m_APB.Alpha = 255 - RGBA.a
+    m_APB.Alpha = 255 - RGBA.A
     MColor.RGBA_ToView TBRGBA_R, TBRGBA_G, TBRGBA_B, TBRGBA_A, RGBA
     
-    Dim alp As Single: alp = RGBA.a
+    Dim alp As Single: alp = RGBA.A
     
     Dim LCol  As LngColor: LCol = MColor.RGBA_ToLngColor(RGBA)
     TBLngColor.text = MColor.LngColor_ToWebHex(LCol)
     
-    RGBA.a = 0
+    RGBA.A = 0
     LCol = MColor.RGBA_ToLngColor(RGBA)
     PBColor.BackColor = LCol.Value
-    RGBA.a = alp
+    RGBA.A = alp
     
     Dim HSLAf As HSLAf: HSLAf = RGBAf_ToHSLAf(RGBAf)
     MColor.HSLAf_ToView TBHSLAf_H, TBHSLAf_S, TBHSLAf_L, TBHSLAf_A, HSLAf
@@ -1758,18 +1758,20 @@ End Sub
 
 Private Sub CmbRALClassic_Click()
     If CmbRALClassic.text = "" Then Exit Sub
-    Dim RALCol As Long: RALCol = MRALColors.RALClassic_Parse(CmbRALClassic.text)
-    PBColor.BackColor = RALCol
-    Dim LngColor As LngColor: LngColor.Value = PBColor.BackColor
-    m_CMYK = MColor.RGBAf_ToCMYK(MColor.RGBA_ToRGBAf(MColor.LngColor_ToRGBA(LngColor)))
+    Dim RALCol As RALClassic: RALCol = MRALColors.RALClassic_Parse(CmbRALClassic.text)
+    Dim LabCol As CIELab:     LabCol = MRALColors.RALClassic_ToCIELab(RALCol)
+    Dim LngCol As LngColor:   LngCol = MColor.CIELab_ToLngColor(LabCol)
+    PBColor.BackColor = LngCol.Value
+    'Dim LngColor As LngColor: LngColor.Value = PBColor.BackColor
+    m_CMYK = MColor.RGBAf_ToCMYK(MColor.RGBA_ToRGBAf(MColor.LngColor_ToRGBA(LngCol)))
     UpdateView True
 End Sub
 
 Private Sub CmbSysColor_Click()
     Dim i As Long: i = CmbSysColor.ListIndex
-    Dim L As LngColor: L.Value = MSysColor.SystemColor_ToColor(i)
+    Dim l As LngColor: l.Value = MSysColor.SystemColor_ToColor(i)
     'PBColor.BackColor = L.Value
-    m_CMYK = LngColor_ToCMYK(L)
+    m_CMYK = LngColor_ToCMYK(l)
     UpdateView
 End Sub
 
@@ -1799,9 +1801,9 @@ Try: On Error GoTo Catch
     PBColor.BackColor = m_CPicker.Color
     'so OK
     'jetzt BackColor
-    Dim L As LngColor: L.Value = m_CPicker.Color
-    Dim RGBA As RGBA: RGBA = LngColor_ToRGBA(L)
-    RGBA.a = CByte(TBRGBA_A.text)
+    Dim l As LngColor: l.Value = m_CPicker.Color
+    Dim RGBA As RGBA: RGBA = LngColor_ToRGBA(l)
+    RGBA.A = CByte(TBRGBA_A.text)
     m_CMYK = RGBA_ToCMYK(RGBA)
     UpdateView
 Catch:
@@ -2008,11 +2010,11 @@ Sub SetToolTipText(Ctrls As Collection)
     Next
 End Sub
 
-Function ColAddText(Arr) As Collection
+Function ColAddText(arr) As Collection
     Set ColAddText = New Collection
     Dim i As Long
-    For i = 0 To UBound(Arr) Step 2
-        ColAddText.Add Arr(i + 1), Arr(i)
+    For i = 0 To UBound(arr) Step 2
+        ColAddText.Add arr(i + 1), arr(i)
     Next
 End Function
 

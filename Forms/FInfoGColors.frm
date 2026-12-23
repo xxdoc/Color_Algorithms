@@ -15,6 +15,7 @@ Begin VB.Form FInfoGColors
       Italic          =   0   'False
       Strikethrough   =   0   'False
    EndProperty
+   Icon            =   "FInfoGColors.frx":0000
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
@@ -144,7 +145,7 @@ Public Function ShowDialog(Owner As Form, Color_inout As Long) As VbMsgBoxResult
     m_PrevColor = Color_inout
     PBPrevColor.BackColor = m_PrevColor
     m_PrevIndex = MInfoGColors.IndexFromColor(Color_inout)
-    TxtPrevIndex.Text = m_PrevIndex
+    TxtPrevIndex.text = m_PrevIndex
     'ShpColors(m_PrevIndex).BorderWidth =
     ShpColors(m_PrevIndex).BorderStyle = BorderStyleConstants.vbBSSolid
     Me.Show vbModal, Owner
@@ -189,7 +190,7 @@ Private Sub PBColors_MouseDown(Button As Integer, Shift As Integer, X As Single,
         If i < 0 Then Exit Sub
         m_NewColor = ShpColors(i).BackColor
         PBNewColor.BackColor = m_NewColor
-        TxtNewIndex.Text = i
+        TxtNewIndex.text = i
     End If
 End Sub
 
@@ -202,28 +203,28 @@ Private Sub PBColors_MouseMove(Button As Integer, Shift As Integer, X As Single,
     If -1 < i Then
         PBNewColor.BackColor = ShpColors(i).BackColor
         ShpColors(i).BorderStyle = BorderStyleConstants.vbBSSolid
-        TxtNewIndex.Text = i
+        TxtNewIndex.text = i
     End If
     If i <> m_oldI Then m_oldI = i
 End Sub
 
 ' v ' ############################## ' v '    Shapes    ' v ' ############################## ' v '
 Private Sub ControlArrayOfShapes_Load(ControlArrayOfShapes, ByVal nw As Byte, ByVal nh As Byte)
-    Dim L As Single, t As Single
-    Dim W As Single: W = ControlArrayOfShapes(0).Width
+    Dim l As Single, T As Single
+    Dim w As Single: w = ControlArrayOfShapes(0).Width
     Dim H As Single: H = ControlArrayOfShapes(0).Height
     Dim i As Long
     For i = 0 To CLng(nw) * CLng(nh) - 1
         If i > 0 Then Load ControlArrayOfShapes(i)
         With ControlArrayOfShapes(i)
-            .Move L, t, W, H
+            .Move l, T, w, H
             .Visible = True
             .BorderStyle = BorderStyleConstants.vbTransparent '0
             .BorderWidth = 3
         End With
-        L = L + W
+        l = l + w
         If ((i + 1) Mod nw) = 0 Then
-            L = 0: t = t + H
+            l = 0: T = T + H
         End If
     Next
 End Sub
